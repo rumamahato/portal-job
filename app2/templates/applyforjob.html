@@ -1,0 +1,52 @@
+{% load static %}
+
+{% block body %} 
+
+{% include 'user.navigation.html' %}
+<style>
+tr{text-align : center}
+</style>    
+
+<marquee style="font-family: 'Monotype Corsiva'; font-size: 25px; color: white; background-color: black; font-weight: bold; margin-top:1%">
+    Apply for Job
+</marquee> 
+<hr>
+
+<div class="container shadow-lg py-2 mt-2">
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="form-row">
+        <label class="font-weight-bold">Update Resume</label>
+        <input type="file" class="form-control" name="resume">
+    </div>
+    <input type="submit" value="Submit" class="btn btn-danger mt-3">
+</form>     
+</div>
+
+{% include 'footer.html' %}
+
+<!-- Success / Error Alerts -->
+
+{% if error == "close" %}
+<script>
+    alert("Application line is closed, last date is over");
+    window.location.href = "{% url 'user_latestjob' %}";
+</script>
+{% endif %}
+
+{% if error == "not open" %}
+<script>
+    alert("Application line is not open");
+    window.location.href = "{% url 'user_latestjob' %}";
+</script>
+{% endif %}
+
+{% if error == "done" %}
+<script>
+    alert("Job Application submitted successfully");
+    window.location.href = "{% url 'user_latestjob' %}";
+</script>
+{% endif %}
+
+
+{% endblock %} 

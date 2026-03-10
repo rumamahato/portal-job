@@ -1,0 +1,41 @@
+{% load static %}
+
+{% block body %} 
+
+{% include 'admin.navigation.html' %}
+
+<marquee style="font-family: 'Monotype Corsiva'; font-size: 25px; color: white; background-color: black; font-weight: bold; margin-top:1%">
+    Admin Login
+</marquee>  
+<hr>
+<form class="container mt-5" method="POST">
+    {% csrf_token %}
+    <label><b>Recruiter Name></label>
+    <input type="text" class="form-control" name="uname" value="{{recruiter.user.first_name}} {{recruiter.user.last_name}}">
+    
+    <label><b>Status></label>
+    <select class="form-control" name="status">
+        <option value="Accept">Accept</option>
+        <option value="Reject">Reject</option>
+    </select>       
+ 
+    <input type="submit" class="btn btn-primary" style="margin-top:2% ; color:darkcyan ;background-color : black ; height:40px">
+</form>
+
+{% include 'footer.html' %}
+
+
+{% if error == "no" %}
+<script>
+    alert("Status changed Successfully");
+    window.location.href = "{% url 'recruiter_all' %}";
+</script>
+{% elif error == "yes" %}
+<script>
+    alert("Something went wrong, Try Again....");
+</script>
+{% endif %}
+
+
+
+{% endblock body %}

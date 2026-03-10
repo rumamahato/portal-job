@@ -1,0 +1,87 @@
+{% load static %}
+
+{% block body %} 
+
+{% include 'home.html' %}
+
+<style>
+    .container{
+    max-width : 90%
+    }
+
+    .content{
+        text-align : center;
+        position:absolute;
+        bottom:0;
+        background:rgba(0,0,0,0.5);
+        color : white;
+        height:30px;
+        width:91%
+    }
+</style>
+
+<div class="container-fluid mt-1">
+    <img src="{% static 'images/EEEE.jpg' %}" style="height:450px; width:100%;">
+</div>  
+
+<div class="container" style="background-color:black; height:550px; margin-top:2%;">
+    <h1 class="text-center text-white mt-5">------| OUR PLACED STUDENTS |-------</h1>
+    
+    <div class="row mt-3">
+        <div class="col-md-3">
+            <img src="{% static 'images/images facebooK.jpg' %}" style="width:100%; height:200px; border-radius:50%;">
+            <div class="content">
+            <p>Facebook</p>
+            </div>    
+        </div>
+            <div class="col-md-3">
+            <img src="{% static 'images/images (1)RUMA.jpg' %}" style="width:100%; height:200px; border-radius:50%;">
+            <div class="content">
+            <p>Facebook</p>
+            </div>    
+        </div>
+            <div class="col-md-3">
+            <img src="{% static 'images/images (1)RU.jpg' %}" style="width:100%; height:200px; border-radius:50%;">
+            <div class="content">
+            <p>Facebook</p>
+            </div>    
+        </div>
+            <div class="col-md-3">
+            <img src="{% static 'images/image.AAAA.jpg' %}" style="width:100%; height:200px; border-radius:50%;">
+            <div class="content">
+            <p>Amazon</p>
+            </div>    
+        </div>
+        
+    </div>
+        <div class="row mt-3">
+        <div class="col-md-3">
+            <img src="{% static 'images/LINKEDLN.jpg' %}" style="width:100%; height:200px; border-radius:50%;">
+            <div class="content">
+            <p>Linkedln</p>
+            </div>    
+        </div>
+            <div class="col-md-3">
+            <img src="{% static 'images/images infosys.jpg' %}" style="width:100%; height:200px; border-radius:50%;">
+            <div class="content">
+            <p>Infosys</p>
+            </div>    
+        </div>
+            <div class="col-md-3">
+            <img src="{% static 'images/images Amazon.jpg' %}" style="width:100%; height:200px; border-radius:50%;">
+            <div class="content">
+            <p>Amazon</p>
+            </div>    
+        </div>
+            <div class="col-md-3">
+            <img src="{% static 'images/HCL.jpg' %}" style="width:100%; height:200px; border-radius:50%;">
+            <div class="content">
+            <p>HCL</p>
+            </div>    
+        </div>
+        
+    </div>
+</div>
+{% include 'footer.html' %}
+
+{% endblock %}
